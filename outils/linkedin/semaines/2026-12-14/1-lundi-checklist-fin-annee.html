@@ -1,0 +1,144 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../../base.css">
+<style>
+ h1{font-size:84px}
+ h2{font-size:64px;margin-top:34px}
+ .num{font:500 30px/1 Lora,serif;color:var(--or-clair)}
+ .creme .num{color:var(--or-fonce)}
+ /* liste à cocher dessinée */
+ .check{margin-top:60px;background:var(--creme);color:var(--ink);border-radius:18px;padding:40px 48px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+ .check .t{font:600 24px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--or-fonce);margin-bottom:26px}
+ .ck{display:flex;align-items:center;gap:26px;font:500 34px/1.2 Inter;padding:15px 0;border-bottom:1px solid var(--filet)}
+ .ck:last-child{border-bottom:0}
+ .box{flex:none;width:40px;height:40px;border:2.5px solid var(--or-fonce);border-radius:7px}
+ /* barre objectif */
+ .jauge{margin-top:70px}
+ .jauge .l{display:flex;justify-content:space-between;font:500 30px/1.2 Inter;color:var(--muted);margin-bottom:16px}
+ .jauge .l b{color:var(--ink);font:600 44px/1 Lora,serif}
+ .rail{height:70px;border-radius:12px;background:#e6dfd1;position:relative;overflow:hidden}
+ .rail .f{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#C9A84C,#E8C97A)}
+ .rail .pc{position:absolute;right:24px;top:0;line-height:70px;font:600 34px Inter;color:var(--ink)}
+ .reste{margin-top:22px;font:500 30px/1.3 Inter;color:var(--ink)}
+ /* tableau des notes en attente */
+ table{width:100%;border-collapse:collapse;margin-top:56px;font:500 32px/1.2 Inter}
+ th{font:600 22px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--or);text-align:left;padding:0 0 18px}
+ td{padding:22px 0;border-top:1px solid rgba(201,168,76,.3);color:var(--creme)}
+ td.r,th.r{text-align:right}
+ .tag{display:inline-block;padding:8px 18px;border-radius:30px;font:600 26px/1 Inter}
+ .vert{background:#2E6B4A;color:#fff}.orange{background:#B8862E;color:#fff}.rouge{background:#8A3B2E;color:#fff}
+ /* provisions */
+ .duo{display:flex;gap:40px;margin-top:60px;align-items:flex-end;height:430px}
+ .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+ .col .bar{border-radius:12px 12px 0 0}
+ .col .v{font:600 50px/1 Lora,serif;color:var(--ink);margin-bottom:14px}
+ .col .n{font:500 28px/1.3 Inter;color:var(--muted);margin-top:16px;min-height:74px}
+ .ecart{margin-top:30px;padding:26px 34px;border-radius:12px;background:#fff;border:1.5px solid var(--filet);font:500 34px/1.3 Inter;color:var(--ink)}
+ .ecart b{color:#8A3B2E}
+ /* dossiers */
+ .grille{display:grid;grid-template-columns:1fr 1fr;gap:56px 30px;margin-top:60px}
+ .dos{position:relative;background:rgba(255,255,255,.05);border:1.5px solid rgba(201,168,76,.5);border-radius:6px 14px 14px 14px;padding:58px 32px 34px;font:500 32px/1.25 Inter;color:var(--creme)}
+ .dos:before{content:"";position:absolute;left:-1.5px;top:-24px;width:150px;height:24px;border:1.5px solid rgba(201,168,76,.5);border-bottom:0;border-radius:10px 10px 0 0;background:rgba(201,168,76,.18)}
+ .dos small{display:block;font:400 25px/1.3 Inter;color:var(--gris);margin-top:8px}
+ /* mois */
+ .mois{display:flex;align-items:flex-end;gap:14px;height:380px;margin-top:60px;border-bottom:2px solid var(--filet)}
+ .m{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+ .m i{display:block;width:100%;background:#8A97A8;border-radius:6px 6px 0 0}
+ .m.creux i{background:repeating-linear-gradient(135deg,#C9A84C 0 12px,#B8963E 12px 24px)}
+ .lm{display:flex;gap:14px;margin-top:12px}
+ .lm span{flex:1;text-align:center;font:500 24px/1 Inter;color:var(--muted)}
+ .lm span.c{color:var(--or-fonce);font-weight:600}
+ .note{font:500 30px/1.35 Inter;color:var(--ink);margin-top:34px}
+</style></head><body>
+
+<section class="slide nuit">
+  <div class="kicker">Avocat seul · fin d'année</div>
+  <h1>Avant le 31 décembre, <em>15 minutes</em> pour bien finir l'année.</h1>
+  <div class="check">
+    <div class="t">Checklist trésorerie 2026</div>
+    <div class="ck"><span class="box"></span>Encaissé face à l'objectif</div>
+    <div class="ck"><span class="box"></span>Notes d'honoraires en attente</div>
+    <div class="ck"><span class="box"></span>Provisions mises de côté</div>
+    <div class="ck"><span class="box"></span>Justificatifs de l'année</div>
+    <div class="ck"><span class="box"></span>Mois creux à anticiper</div>
+  </div>
+  <div class="pied"><span class="marque"><img src="../../logo-neotech.png" alt="">Neotech Solutions</span><span class="contact">Faites glisser →</span></div>
+  <div class="grain"></div>
+</section>
+
+<section class="slide creme">
+  <div class="kicker">1 · L'encaissé</div>
+  <h2>Où en est votre encaissé 2026 face à <em>votre objectif ?</em></h2>
+  <div class="jauge">
+    <div class="l"><span>Encaissé au 14 décembre<br><b>61&nbsp;500&nbsp;€&nbsp;HT</b></span><span style="text-align:right">Objectif 2026<br><b>72&nbsp;000&nbsp;€&nbsp;HT</b></span></div>
+    <div class="rail"><div class="f" style="width:85.4%"></div><span class="pc">85&nbsp;%</span></div>
+    <div class="reste">Reste 10&nbsp;500&nbsp;€ pour tenir l'objectif.</div>
+  </div>
+  <p style="margin-top:60px">Regardez l'<b>encaissé</b>, pas le facturé : c'est l'argent réellement arrivé sur le compte du cabinet.</p>
+  <p class="source">Exemple fictif.</p>
+  <div class="pied"><span class="marque"><img src="../../logo-neotech.png" alt="">Neotech Solutions</span><span class="contact">commercial@neotechsolutions.fr</span></div>
+</section>
+
+<section class="slide nuit">
+  <div class="kicker">2 · Les notes en attente</div>
+  <h2>Relancez <em>avant les fêtes</em>, pas en janvier.</h2>
+  <table>
+    <tr><th>Note d'honoraires</th><th class="r">Montant HT</th><th class="r">Envoyée il y a</th></tr>
+    <tr><td>Client A</td><td class="r">1&nbsp;800&nbsp;€</td><td class="r"><span class="tag vert">18 jours</span></td></tr>
+    <tr><td>Client B</td><td class="r">2&nbsp;400&nbsp;€</td><td class="r"><span class="tag orange">47 jours</span></td></tr>
+    <tr><td>Client C</td><td class="r">950&nbsp;€</td><td class="r"><span class="tag rouge">92 jours</span></td></tr>
+  </table>
+  <p style="margin-top:50px">En BNC, sauf option pour les créances acquises, c'est <b>la date d'encaissement</b> qui compte : un règlement reçu en janvier entre dans vos recettes 2027.</p>
+  <p class="source">Exemple fictif. Principe des recettes encaissées : BOFiP, BOI-BNC-BASE-20-10-20, consulté le 14/12/2026.</p>
+  <div class="pied"><span class="marque"><img src="../../logo-neotech.png" alt="">Neotech Solutions</span><span class="contact">commercial@neotechsolutions.fr</span></div>
+  <div class="grain"></div>
+</section>
+
+<section class="slide creme">
+  <div class="kicker">3 · Les provisions</div>
+  <h2>Ce qui doit être de côté <em>y est-il vraiment ?</em></h2>
+  <div class="duo">
+    <div class="col"><div class="v">18&nbsp;400&nbsp;€</div><div class="bar" style="height:300px;background:repeating-linear-gradient(135deg,#C9A84C 0 16px,#B8963E 16px 32px)"></div><div class="n">À provisionner :<br>TVA, URSSAF, CNBF, impôt</div></div>
+    <div class="col"><div class="v">15&nbsp;000&nbsp;€</div><div class="bar" style="height:245px;background:#0D1B2A"></div><div class="n">Sur le compte<br>des provisions</div></div>
+  </div>
+  <div class="ecart">Écart à combler avant janvier : <b>3&nbsp;400&nbsp;€</b></div>
+  <p class="source">Exemple fictif. Montant à provisionner à faire valider par votre <span style="white-space:nowrap">expert-comptable</span>.</p>
+  <div class="pied"><span class="marque"><img src="../../logo-neotech.png" alt="">Neotech Solutions</span><span class="contact">commercial@neotechsolutions.fr</span></div>
+</section>
+
+<section class="slide nuit">
+  <div class="kicker">4 · Les justificatifs</div>
+  <h2>Rassemblez 2026 <em>dans un seul dossier.</em></h2>
+  <div class="grille">
+    <div class="dos">Notes d'honoraires<small>émises et encaissées</small></div>
+    <div class="dos">Relevés bancaires<small>compte du cabinet</small></div>
+    <div class="dos">Factures de dépenses<small>loyer, logiciels, assurance…</small></div>
+    <div class="dos">Appels de cotisations<small>URSSAF, CNBF, Ordre</small></div>
+  </div>
+  <p style="margin-top:56px">Votre déclaration de résultats se prépare au printemps. <b>Classer en décembre</b>, c'est l'éviter en avril.</p>
+  <div class="pied"><span class="marque"><img src="../../logo-neotech.png" alt="">Neotech Solutions</span><span class="contact">commercial@neotechsolutions.fr</span></div>
+  <div class="grain"></div>
+</section>
+
+<section class="slide creme">
+  <div class="kicker">5 · Les mois creux</div>
+  <h2>Repérez vos mois creux de 2026 <em>pour 2027.</em></h2>
+  <div class="mois">
+    <div class="m"><i style="height:62%"></i></div><div class="m"><i style="height:70%"></i></div><div class="m"><i style="height:78%"></i></div><div class="m"><i style="height:66%"></i></div>
+    <div class="m"><i style="height:74%"></i></div><div class="m"><i style="height:82%"></i></div><div class="m"><i style="height:58%"></i></div><div class="m creux"><i style="height:24%"></i></div>
+    <div class="m"><i style="height:64%"></i></div><div class="m"><i style="height:86%"></i></div><div class="m"><i style="height:72%"></i></div><div class="m creux"><i style="height:34%"></i></div>
+  </div>
+  <div class="lm"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span class="c">A</span><span>S</span><span>O</span><span>N</span><span class="c">D</span></div>
+  <p class="note">Encaissements mensuels, exemple fictif. Un mois creux en 2026 le sera sans doute en 2027 : <b>mettez de côté avant</b>.</p>
+  <div class="pied"><span class="marque"><img src="../../logo-neotech.png" alt="">Neotech Solutions</span><span class="contact">commercial@neotechsolutions.fr</span></div>
+</section>
+
+<section class="slide nuit">
+  <div class="kicker">NeoDesk Pilotage</div>
+  <h1>Ces 5 points, <em>sur un seul écran.</em></h1>
+  <div class="filet"></div>
+  <p>Objectif, encaissé, notes en attente, provisions, ce qui vous reste : NeoDesk Pilotage les suit mois après mois.</p>
+  <div class="encart" style="margin-top:40px"><p style="margin:0">Pour tester gratuitement NeoDesk :<br><b>commercial@neotechsolutions.fr</b></p></div>
+  <p class="source">Exemples fictifs. Ordre de grandeur, ne remplace pas l'avis de votre <span style="white-space:nowrap">expert-comptable</span>.</p>
+  <div class="pied"><span class="marque"><img src="../../logo-neotech.png" alt="">Neotech Solutions</span><span class="contact">neotechsolutions.fr</span></div>
+  <div class="grain"></div>
+</section>
+</body></html>
