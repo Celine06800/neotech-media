@@ -1,0 +1,66 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../../base.css"><link rel="stylesheet" href="../../anim.css">
+<style>
+  body{display:block;padding:0;background:#0D1B2A}
+  .slide{padding:120px 100px}
+  .scene p{font-size:46px;line-height:1.3;color:#F4EFE6}
+  .grand{font:500 100px/1.06 Lora,serif;margin:40px 0 0;letter-spacing:-.01em;color:#F4EFE6}
+  .carte{background:#F5F0E8;color:#0D1B2A;border-radius:22px;padding:46px 52px;margin-top:40px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .carte .n{font:600 30px Inter,sans-serif;color:#9A7B2E;letter-spacing:.08em;text-transform:uppercase}
+  .carte .m{font:500 120px/1.05 Lora,serif;margin:14px 0 0;color:#0D1B2A}
+  .carte .d{font:400 44px/1.35 Inter,sans-serif;margin:18px 0 0;color:#1d2633}
+  .calc{font:500 84px/1.15 Lora,serif;color:#F4EFE6;margin-top:30px}
+  .calc em{color:var(--or-clair)}
+  .grille{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:46px}
+  .j{height:96px;border-radius:12px;border:2px solid rgba(201,168,76,.45);display:flex;align-items:center;justify-content:center;font:600 34px Inter;color:#B9C3D1}
+  .j.or{background:var(--or);border-color:var(--or);color:#0D1B2A}
+  .note{font-size:46px!important;color:#F4EFE6!important;margin-top:40px;font-style:italic}
+</style></head><body>
+<section class="slide nuit">
+  <div class="scene" style="--d:-1s;--f:4.3s">
+    <div class="kicker fondu" style="--d:-1s">Avocat seul · trésorerie</div>
+    <div class="grand fondu" style="--d:-1s">Chaque mois,<br>combien de jours<br>travaillez-vous<br><em style="color:var(--or-clair)">pour votre cabinet&nbsp;?</em></div>
+    <div class="filet trace" style="--d:1.2s"></div>
+    <p class="monte" style="--d:1.6s">Le calcul en 3 étapes.<br>Exemple fictif.</p>
+  </div>
+
+  <div class="scene" style="--d:4.8s;--f:9.6s">
+    <div class="kicker fondu" style="--d:4.9s">Étape 1 sur 3</div>
+    <div class="carte zoom" style="--d:5.1s"><div class="n">Vos charges fixes du mois</div><div class="m compteur" style="--d:5.7s">2&nbsp;100&nbsp;€</div>
+      <div class="d">Loyer, assurance, logiciels, cotisation à l'Ordre…</div></div>
+    <p class="monte" style="--d:7s;margin-top:50px">Elles tombent, que le mois soit plein ou creux.</p>
+  </div>
+
+  <div class="scene" style="--d:10.1s;--f:14.9s">
+    <div class="kicker fondu" style="--d:10.2s">Étape 2 sur 3</div>
+    <div class="carte zoom" style="--d:10.4s"><div class="n">Votre encaissé par jour</div><div class="d">7&nbsp;000&nbsp;€ HT encaissés<br>÷ 20 jours travaillés</div><div class="m compteur" style="--d:11.6s">350&nbsp;€</div></div>
+    <p class="monte" style="--d:12.4s;margin-top:50px">Encaissés, pas facturés.</p>
+  </div>
+
+  <div class="scene" style="--d:15.4s;--f:21.4s">
+    <div class="kicker fondu" style="--d:15.5s">Étape 3 sur 3</div>
+    <div class="calc monte" style="--d:15.7s">2&nbsp;100&nbsp;€ ÷ 350&nbsp;€<br>= <em>6 jours</em></div>
+    <div class="grille">
+      <div class="j or zoom" style="--d:16.8s">1</div><div class="j or zoom" style="--d:17s">2</div><div class="j or zoom" style="--d:17.2s">3</div><div class="j or zoom" style="--d:17.4s">4</div><div class="j or zoom" style="--d:17.6s">5</div>
+      <div class="j or zoom" style="--d:17.8s">6</div><div class="j fondu" style="--d:18.2s">7</div><div class="j fondu" style="--d:18.2s">8</div><div class="j fondu" style="--d:18.2s">9</div><div class="j fondu" style="--d:18.2s">10</div>
+      <div class="j fondu" style="--d:18.2s">…</div><div class="j fondu" style="--d:18.2s">…</div><div class="j fondu" style="--d:18.2s">…</div><div class="j fondu" style="--d:18.2s">…</div><div class="j fondu" style="--d:18.2s">20</div>
+    </div>
+    <p class="monte" style="--d:18.8s;margin-top:44px">Vos 6 premiers jours de travail<br>paient le cabinet.</p>
+  </div>
+
+  <div class="scene" style="--d:21.9s;--f:26.2s">
+    <div class="kicker fondu" style="--d:22s">Et ensuite&nbsp;?</div>
+    <div class="grand monte" style="--d:22.2s;font-size:84px">Les provisions&nbsp;:<br><em style="color:var(--or-clair)">URSSAF, CNBF, impôt.</em></div>
+    <div class="filet trace" style="--d:23s"></div>
+    <p class="monte" style="--d:23.4s">Puis, seulement, ce qui vous reste.</p>
+    <p class="note fondu" style="--d:24s">Ordre de grandeur, qui ne remplace pas l'avis de votre expert-comptable.</p>
+  </div>
+
+  <div class="scene" style="--d:26.7s">
+    <div class="kicker fondu" style="--d:26.8s">NeoDesk Pilotage</div>
+    <h1 class="monte" style="--d:27s">Charges, encaissé, provisions&nbsp;:<br><em>sur un seul écran.</em></h1>
+    <div class="filet trace" style="--d:27.6s"></div>
+    <div class="encart zoom" style="--d:27.9s;margin-top:30px"><p style="margin:0">Pour tester gratuitement NeoDesk&nbsp;:<br><b>commercial@neotechsolutions.fr</b></p></div>
+    <div class="pied fondu" style="--d:28.2s"><span class="marque"><img src="../../logo-neotech.png" alt="">Neotech Solutions</span><span class="contact">neotechsolutions.fr</span></div>
+  </div>
+  <div class="grain"></div>
+</section></body></html>
