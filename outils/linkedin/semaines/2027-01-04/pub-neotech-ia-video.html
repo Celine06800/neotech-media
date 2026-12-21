@@ -1,0 +1,123 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../../base.css"><link rel="stylesheet" href="../../anim.css">
+<style>
+  body{display:block;padding:0;background:#0D1B2A}
+  .slide{padding:110px 90px}
+  .scene p{font-size:46px;line-height:1.3;color:#F4EFE6;margin:0}
+  .grand{font:500 104px/1.06 Lora,serif;margin:34px 0 0;letter-spacing:-.01em;color:#F4EFE6}
+  .moyen{font:500 76px/1.1 Lora,serif;margin:30px 0 0;color:#F4EFE6}
+  .bulle{border-radius:24px;padding:30px 38px;font:400 46px/1.32 Inter,sans-serif}
+  .q{align-self:flex-end;max-width:820px;background:#F5F0E8;color:#0D1B2A;border-bottom-right-radius:6px;margin-top:30px}
+  .chat{display:flex;flex-direction:column;gap:30px}
+  .tag{font:600 30px/1 Inter;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+  .r{position:relative;border-bottom-left-radius:6px}
+  .faux{background:rgba(255,255,255,.05);border:2px dashed #8C9AB0;color:#F4EFE6}
+  .faux .tag{color:#e3b3a6}
+  .vrai{background:rgba(201,168,76,.10);border:2px solid rgba(201,168,76,.8);color:#F4EFE6}
+  .vrai .tag{color:var(--or-clair)}
+  .tampon{position:absolute;right:30px;bottom:-36px;transform:rotate(-7deg)}
+  .tampon span{display:block;border:5px solid #B04A38;color:#B04A38;background:#F5F0E8;border-radius:10px;padding:12px 26px;font:700 40px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+  .src{margin-top:24px;display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:12px;background:rgba(13,27,42,.75);border:1px solid rgba(201,168,76,.45);font:500 32px/1.3 Inter;color:#F4EFE6}
+  .src b{color:var(--or-clair);font-weight:600}
+  .ico{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid var(--or);display:grid;place-items:center;font:600 28px/1 Inter;color:var(--or-clair)}
+  .puces{display:flex;flex-wrap:wrap;gap:18px;margin-top:44px}
+  .puces span{border:2px solid rgba(201,168,76,.75);border-radius:999px;padding:14px 28px;font:500 40px/1 Inter;color:#F4EFE6}
+  .fin{font:500 98px/1.06 Lora,serif;color:#F4EFE6;margin:30px 0 0}
+  .halo{position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none}
+  .h1{width:760px;height:760px;right:-260px;top:-200px;background:radial-gradient(circle,rgba(232,201,122,.38),rgba(201,168,76,0) 68%)}
+  .h2{width:640px;height:640px;left:-240px;bottom:-180px;background:radial-gradient(circle,rgba(140,154,176,.30),rgba(140,154,176,0) 70%)}
+  .surligne{background:linear-gradient(transparent 62%,rgba(201,168,76,.45) 62%);padding:0 6px}
+  .creme-sc{background:#F5F0E8;color:#0D1B2A}
+  .creme-sc .kicker{color:#9A7A32}
+  .compte{display:flex;align-items:baseline;gap:26px;margin-top:10px}
+  .compte .n{font:600 210px/0.9 Lora,serif;background:linear-gradient(180deg,#E8C97A,#9A7A32);-webkit-background-clip:text;color:transparent}
+  .compte .l{font:500 62px/1.05 Lora,serif;color:#0D1B2A}
+  .grille{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:30px}
+  .grille span{display:block;border-radius:12px;padding:13px 18px;font:500 31px/1.1 Inter;white-space:nowrap}
+  .grille span:nth-child(4n+1){background:#0D1B2A;color:#F5F0E8}
+  .grille span:nth-child(4n+2){background:#C9A84C;color:#0D1B2A}
+  .grille span:nth-child(4n+3){background:#E8C97A;color:#0D1B2A}
+  .grille span:nth-child(4n){background:#152535;color:#E8C97A}
+  .nuit-badge{display:inline-flex;align-items:center;gap:18px;margin-top:34px;background:#0D1B2A;color:#F5F0E8;border-radius:999px;padding:18px 34px 18px 20px;font:600 44px/1 Inter;box-shadow:0 14px 30px rgba(13,27,42,.3)}
+  .nuit-badge i{font-style:normal;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#E8C97A,#9A7A32);color:#0D1B2A;font-size:38px}
+  .nb{font:400 26px/1.3 Inter;color:#4a5568;margin-top:16px}
+  .or-sc{background:linear-gradient(150deg,#E8C97A 0%,#C9A84C 55%,#9A7A32 100%);color:#0D1B2A}
+  .or-sc .kicker{color:#0D1B2A}
+  .or-sc .fin{color:#0D1B2A}
+  .or-sc .fin em{color:#F5F0E8}
+  .or-sc p{color:#0D1B2A!important;font-weight:500}
+  .or-sc .filet{background:#0D1B2A}
+  .ias{display:flex;gap:14px;margin-top:34px}
+  .ias span{background:#0D1B2A;color:#F5F0E8;border-radius:999px;padding:14px 28px;font:600 38px/1 Inter}
+  .or-sc .pied{color:#0D1B2A;border-color:rgba(13,27,42,.35)}
+  .or-sc .pied *{color:#0D1B2A!important}
+  .bandeau{display:inline-flex;align-items:center;gap:20px;border-radius:18px;padding:22px 36px;font:600 68px/1 Lora,serif;align-self:flex-start}
+  .bandeau i{font-style:normal;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;font:700 44px/1 Inter}
+  .b-sans{background:#B04A38;color:#F5F0E8}.b-sans i{background:#F5F0E8;color:#B04A38}
+  .b-avec{background:linear-gradient(135deg,#E8C97A,#C9A84C);color:#0D1B2A}.b-avec i{background:#0D1B2A;color:#E8C97A}
+  .petit{font:500 28px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:#8C9AB0;margin:18px 0 6px}
+  .installe{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap}
+  .installe span{border:3px solid #0D1B2A;border-radius:14px;padding:12px 22px;font:600 36px/1 Inter;color:#0D1B2A}
+  .etapes{display:flex;flex-direction:column;gap:30px;margin-top:46px}
+  .etape{display:flex;align-items:center;gap:30px;background:rgba(245,240,232,.06);border:2px solid rgba(201,168,76,.55);border-radius:20px;padding:26px 30px}
+  .etape b{flex:none;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#E8C97A,#9A7A32);color:#0D1B2A;font:600 54px/1 Lora,serif}
+  .etape span{font:500 46px/1.22 Inter;color:#F4EFE6}
+</style></head><body>
+<section class="slide nuit">
+  <div class="halo h1"></div><div class="halo h2"></div>
+  <!-- 1. Accroche -->
+  <div class="scene" style="--d:-1s;--f:4s">
+    <div class="kicker fondu" style="--d:-1s">Maître, votre IA juridique</div>
+    <div class="grand fondu" style="--d:-1s;font-size:118px">Fini les <em style="color:var(--or-clair)"><span class="surligne">hallucinations</span> juridiques.</em></div>
+    <div class="filet trace" style="--d:.9s"></div>
+    <p class="monte" style="--d:1.3s">Votre assistant IA ne cite que ce qu'il a lu sur la source officielle.</p>
+  </div>
+
+  <!-- 2. Réponse de mémoire -->
+  <div class="scene" style="--d:4.5s;--f:9.6s">
+    <div class="bandeau b-sans zoom" style="--d:4.6s"><i>✕</i>Sans NeoTech IA</div>
+    <div class="petit fondu" style="--d:4.8s">Exemple fictif</div>
+    <div class="chat">
+      <div class="bulle q zoom" style="--d:4.8s">Prud'hommes « en dernier ressort » : appel possible&nbsp;?</div>
+      <div class="bulle r faux monte" style="--d:6s"><div class="tag">✕ Réponse de mémoire</div>« Non. Voir Cass. soc., <span style="white-space:nowrap">n°&nbsp;2X-XX.XXX</span>. »
+        <div class="tampon"><span class="zoom" style="--d:7.4s;--t:.35s">Inventé</span></div></div>
+    </div>
+  </div>
+
+  <!-- 3. Avec NeoTech IA -->
+  <div class="scene" style="--d:10.1s;--f:15.4s">
+    <div class="bandeau b-avec zoom" style="--d:10.2s;margin-bottom:34px"><i>✓</i>Avec NeoTech IA</div>
+    <div class="bulle r vrai monte" style="--d:10.4s"><div class="tag">✓ Lu sur la source officielle</div>Oui : la demande « présente un caractère indéterminé », le jugement est susceptible d'appel.
+      <div class="src zoom" style="--d:12s"><span class="ico">§</span><span><b>Judilibre</b> · Cass. soc., 9 déc. 2026, <span style="white-space:nowrap">n°&nbsp;25-11.321</span><br>+ le lien pour vérifier</span></div>
+    </div>
+  </div>
+
+  <!-- 4. Sources et mises à jour -->
+  <div class="scene creme-sc" style="--d:15.9s;--f:22.6s">
+    <div class="kicker fondu" style="--d:16s">NeoTech IA</div>
+    <div class="compte"><span class="n compteur" style="--d:16.2s">16</span><span class="l monte" style="--d:16.5s">sources<br>officielles</span></div>
+    <div class="grille"><span class="zoom" style="--d:17.00s;--t:.4s">Codes et lois</span><span class="zoom" style="--d:17.16s;--t:.4s">Journal officiel</span><span class="zoom" style="--d:17.32s;--t:.4s">Conventions collectives</span><span class="zoom" style="--d:17.48s;--t:.4s">Conseil constitutionnel</span><span class="zoom" style="--d:17.64s;--t:.4s">Juridictions judiciaires</span><span class="zoom" style="--d:17.80s;--t:.4s">Conseil d'État et CAA</span><span class="zoom" style="--d:17.96s;--t:.4s">Tribunaux administratifs</span><span class="zoom" style="--d:18.12s;--t:.4s">CNIL</span><span class="zoom" style="--d:18.28s;--t:.4s">Accords d'entreprise</span><span class="zoom" style="--d:18.44s;--t:.4s">Dossiers législatifs</span><span class="zoom" style="--d:18.60s;--t:.4s">Circulaires</span><span class="zoom" style="--d:18.76s;--t:.4s">Questions parlementaires</span><span class="zoom" style="--d:18.92s;--t:.4s">BOFiP-Impôts</span><span class="zoom" style="--d:19.08s;--t:.4s">Droit de l'UE</span><span class="zoom" style="--d:19.24s;--t:.4s">CJUE</span><span class="zoom" style="--d:19.40s;--t:.4s">Entreprises (BODACC)</span></div>
+    <div><span class="nuit-badge zoom" style="--d:19.9s"><i>☾</i>Mises à jour chaque nuit*</span></div>
+    <div class="nb fondu" style="--d:20.3s">* Accords d'entreprise et BOFiP : chaque semaine.</div>
+  </div>
+
+  <!-- 5. Mise en place -->
+  <div class="scene" style="--d:23.1s;--f:27.9s">
+    <div class="kicker fondu" style="--d:23.2s">Prêt en 3 étapes · rien à installer</div>
+    <div class="etapes">
+      <div class="etape gauche" style="--d:23.5s"><b>1</b><span>Ouvrez votre compte.</span></div>
+      <div class="etape gauche" style="--d:24.4s"><b>2</b><span>Branchez le connecteur à votre assistant IA.</span></div>
+      <div class="etape gauche" style="--d:25.3s"><b>3</b><span>Ajoutez la phrase NeoTech IA dans ses paramètres.</span></div>
+    </div>
+  </div>
+
+  <!-- 6. Appel à l'action -->
+  <div class="scene or-sc" style="--d:28.1s">
+    <div class="kicker fondu" style="--d:28.2s">NeoTech IA</div>
+    <div class="fin monte" style="--d:28.4s">Essai gratuit<br><em>14 jours.</em></div>
+    <div class="filet trace" style="--d:29s"></div>
+    <p class="monte" style="--d:29.3s">Sans carte bancaire. Se branche sur :</p>
+    <div class="ias"><span class="zoom" style="--d:29.8s">Claude</span><span class="zoom" style="--d:30.05s">ChatGPT</span><span class="zoom" style="--d:30.3s">Le Chat</span></div>
+    <div class="pied fondu" style="--d:31.3s"><span class="marque"><img src="../../logo-neotech.png" alt="">Neotech Solutions</span><span class="contact">ia.neotechsolutions.fr</span></div>
+  </div>
+  <div class="grain"></div>
+</section></body></html>
