@@ -1,0 +1,18 @@
+/* Série « Résolutions 2027 » (janvier 2027) : carte crème, illustration au trait doré, encart décision. */
+.slide{padding:96px 100px}
+.cadre{position:absolute;inset:48px;border:1px solid rgba(154,122,50,.45);pointer-events:none}
+.cadre:after{content:"";position:absolute;inset:12px;border:1px solid rgba(154,122,50,.18)}
+.tete{display:flex;justify-content:space-between;align-items:flex-start;margin-top:10px}
+.tete svg{flex:none;margin:-14px -6px 0 0}
+.num{font:500 italic 40px/1 Lora,serif;color:var(--or-fonce);margin-top:30px}
+h1{font-size:78px;line-height:1.08;margin:26px 0 0;color:var(--ink)}
+.case{display:inline-block;width:52px;height:52px;border:3px solid var(--or-fonce);border-radius:8px;vertical-align:-4px;margin-right:22px;position:relative}
+.case:after{content:"";position:absolute;left:13px;top:2px;width:16px;height:30px;border:solid var(--or-fonce);border-width:0 5px 5px 0;transform:rotate(42deg)}
+.encart{margin-top:52px;padding:38px 44px;border-radius:8px}
+.encart .lab{font:600 20px/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--or-fonce);margin-bottom:18px}
+.encart .q{font:400 32px/1.42 Inter;color:var(--ink);margin:0}
+.encart .q i{font-family:Lora,serif;font-size:35px;color:var(--or-fonce)}
+.encart .ref{margin-top:20px;font:600 24px/1.3 Inter;color:var(--ink)}
+.encart .ref span{font-weight:400;color:var(--muted)}
+.slide .source{bottom:172px;font-size:21px}
+.slide .pied{bottom:84px}
