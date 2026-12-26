@@ -1,8 +1,10 @@
 # Musique originale douce (piano synthétique + nappe), 29 s, 44,1 kHz, générée par code.
 import numpy as np, wave, sys
-sr=44100; D=29.0; n=int(sr*D); t=np.arange(n)/sr
+# Usage : python3 -I musique-resolutions.py sortie.wav [durée_s] [variante 0/1/2]
+sr=44100; D=float(sys.argv[2]) if len(sys.argv)>2 else 29.0; V=int(sys.argv[3]) if len(sys.argv)>3 else 0; n=int(sr*D); t=np.arange(n)/sr
 out=np.zeros(n)
-def hz(m): return 440*2**((m-69)/12)
+T=[0,2,-3][V]
+def hz(m): return 440*2**((m+T-69)/12)
 def piano(m,start,dur,vel):
     i0=int(start*sr); L=int(min(dur+1.8,D-start)*sr)
     if L<=0: return
@@ -10,10 +12,12 @@ def piano(m,start,dur,vel):
     s=sum(a*np.sin(2*np.pi*f*k*tt)*np.exp(-tt*(1.6+k*0.9)) for k,a in [(1,1),(2,.45),(3,.18),(4,.08)])
     s*=np.minimum(1,tt/0.008)
     out[i0:i0+L]+=vel*s
-bpm=84; b=60/bpm
+bpm=[84,90,78][V]; b=60/bpm
 # Progression : Fa maj7 - Ré m7 - Si♭ maj7 - Do sus4/Do  (2 mesures de 4 temps chacune = 8 temps)
 prog=[([53,57,60,64],[65,69,72]),([50,53,57,60],[62,65,69]),([46,50,53,57],[62,65,70]),([48,53,55,60],[64,67,72])]
-mel=[72,69,67,69, 65,67,69,72, 70,69,65,62, 64,67,72,74]
+mel=[[72,69,67,69, 65,67,69,72, 70,69,65,62, 64,67,72,74],[69,72,74,72, 69,65,67,69, 70,72,74,77, 76,74,72,67],[65,67,69,72, 74,72,69,67, 65,69,70,74, 72,67,69,72]][V]
+if V==1: prog=[prog[1],prog[2],prog[0],prog[3]]
+if V==2: prog=[prog[2],prog[0],prog[3],prog[1]]
 pos=0.0; k=0
 while pos<D-2:
     basse,arp=prog[k%4]
